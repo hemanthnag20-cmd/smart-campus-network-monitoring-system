@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Smart Campus Network Monitoring System architecture</title>
+  <desc id="description">Simulated campus devices feed a Python exporter, which stores history in SQLite and exposes Prometheus metrics. Prometheus drives Grafana and alert rules; alerts also reach MailHog. The Flask admin service reads SQLite.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081226"/>
+      <stop offset="1" stop-color="#112849"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#059669"/>
+      <stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#93c5fd"/>
+    </marker>
+    <style>
+      text { font-family: Inter, Segoe UI, Arial, sans-serif; fill: #f8fafc; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #bfdbfe; }
+      .node-title { font-size: 19px; font-weight: 700; }
+      .node-text { font-size: 14px; fill: #dbeafe; }
+      .small { font-size: 13px; fill: #cbd5e1; }
+      .box { stroke: #64748b; stroke-opacity: .55; stroke-width: 1.5; rx: 18; }
+      .line { fill: none; stroke: #93c5fd; stroke-width: 2.5; marker-end: url(#arrow); }
+      .label { font-size: 12px; fill: #bfdbfe; }
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="26" fill="url(#background)"/>
+  <text x="60" y="65" class="title">Smart Campus Network Monitoring</text>
+  <text x="60" y="96" class="subtitle">Simulated devices · live metrics · alerting · history · dashboards</text>
+
+  <rect x="55" y="155" width="220" height="185" class="box" fill="#172554"/>
+  <text x="80" y="190" class="node-title">Campus devices</text>
+  <text x="80" y="225" class="node-text">Library switch</text>
+  <text x="80" y="251" class="node-text">Admin router</text>
+  <text x="80" y="277" class="node-text">Engineering server</text>
+  <text x="80" y="303" class="node-text">Hostel gateway</text>
+  <text x="80" y="326" class="small">Simulated health values</text>
+
+  <rect x="350" y="155" width="240" height="185" class="box" fill="url(#blue)"/>
+  <text x="378" y="193" class="node-title">Python exporter</text>
+  <text x="378" y="225" class="node-text">Generate metrics every 15s</text>
+  <text x="378" y="251" class="node-text">Expose :9101/metrics</text>
+  <text x="378" y="277" class="node-text">Record readings and alerts</text>
+
+  <rect x="685" y="155" width="220" height="185" class="box" fill="#7c2d12"/>
+  <text x="713" y="193" class="node-title">Prometheus</text>
+  <text x="713" y="225" class="node-text">Scrape every 15 seconds</text>
+  <text x="713" y="251" class="node-text">Evaluate alert rules</text>
+  <text x="713" y="277" class="node-text">Queryable time series</text>
+
+  <rect x="980" y="155" width="170" height="185" class="box" fill="#7e22ce"/>
+  <text x="1008" y="193" class="node-title">Grafana</text>
+  <text x="1008" y="225" class="node-text">Provisioned</text>
+  <text x="1008" y="251" class="node-text">monitoring</text>
+  <text x="1008" y="277" class="node-text">dashboard</text>
+
+  <rect x="350" y="465" width="240" height="145" class="box" fill="url(#green)"/>
+  <text x="378" y="505" class="node-title">SQLite history</text>
+  <text x="378" y="537" class="node-text">device_metrics</text>
+  <text x="378" y="563" class="node-text">alerts</text>
+  <text x="378" y="590" class="small">Shared Docker volume</text>
+
+  <rect x="685" y="465" width="220" height="145" class="box" fill="#334155"/>
+  <text x="713" y="505" class="node-title">Flask admin</text>
+  <text x="713" y="537" class="node-text">Role-based login</text>
+  <text x="713" y="563" class="node-text">Inventory and reports</text>
+  <text x="713" y="590" class="small">CSV alert export</text>
+
+  <rect x="980" y="465" width="170" height="145" class="box" fill="#be123c"/>
+  <text x="1008" y="505" class="node-title">MailHog</text>
+  <text x="1008" y="537" class="node-text">Local SMTP</text>
+  <text x="1008" y="563" class="node-text">test inbox</text>
+  <text x="1008" y="590" class="small">:8025</text>
+
+  <path d="M275 245H340" class="line"/>
+  <text x="283" y="232" class="label">simulated data</text>
+  <path d="M590 210H675" class="line"/>
+  <text x="603" y="197" class="label">Prometheus metrics</text>
+  <path d="M905 245H970" class="line"/>
+  <text x="911" y="232" class="label">PromQL</text>
+  <path d="M470 350V455" class="line"/>
+  <text x="480" y="402" class="label">history</text>
+  <path d="M590 535H675" class="line"/>
+  <text x="602" y="522" class="label">reports</text>
+  <path d="M790 350V455" class="line"/>
+  <text x="800" y="402" class="label">alerts</text>
+  <path d="M590 307C770 395 880 395 975 525" class="line"/>
+  <text x="816" y="425" class="label">email alert simulation</text>
+
+  <text x="60" y="663" class="small">Local demonstration stack · Docker Compose · all device telemetry is synthetic</text>
+</svg>

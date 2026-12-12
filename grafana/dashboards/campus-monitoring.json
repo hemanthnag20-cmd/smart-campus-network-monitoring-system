@@ -1,0 +1,51 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "title": "College Network Availability",
+      "type": "stat",
+      "gridPos": {"h": 5, "w": 8, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(campus_device_up)", "legendFormat": "Devices online", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "none", "min": 0, "max": 4, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 4}]}}}
+    },
+    {
+      "title": "CPU Usage by Campus Device",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 16, "x": 8, "y": 0},
+      "targets": [{"expr": "campus_device_cpu_percent", "legendFormat": "{{device}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "percent", "max": 100}}
+    },
+    {
+      "title": "Memory Usage by Device",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [{"expr": "campus_device_memory_percent", "legendFormat": "{{device}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "percent", "max": 100}}
+    },
+    {
+      "title": "Campus Network Traffic",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "campus_device_traffic_mbps", "legendFormat": "{{device}}", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "Mbits/sec"}}
+    },
+    {
+      "title": "Device Status Table",
+      "type": "table",
+      "gridPos": {"h": 6, "w": 24, "x": 0, "y": 16},
+      "targets": [{"expr": "campus_device_up", "format": "table", "instant": true, "refId": "A"}],
+      "transformations": [{"id": "organize", "options": {"excludeByName": {"Time": true, "Value": true}, "renameByName": {"device": "Device"}}}]
+    }
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["campus", "college", "network", "nms"],
+  "templating": {"list": []},
+  "time": {"from": "now-15m", "to": "now"},
+  "title": "Smart Campus Network Monitoring Dashboard",
+  "uid": "campus-nms",
+  "version": 1
+}
