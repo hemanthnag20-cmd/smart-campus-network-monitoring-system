@@ -49,6 +49,16 @@ The provisioned Grafana dashboard is named **Smart Campus Network Monitoring Das
 
 The short demo video is in [`docs/campus-nms-demo.webm`](docs/campus-nms-demo.webm). Its recording script is [`docs/record_demo.py`](docs/record_demo.py).
 
+To record it again, start the stack, install Playwright for Python, and run:
+
+```powershell
+py -m pip install playwright
+py -m playwright install ffmpeg
+py docs\record_demo.py --record
+```
+
+The script uses Microsoft Edge and writes the recording to `docs/campus-nms-demo.webm`.
+
 ## Useful commands
 
 ```powershell
